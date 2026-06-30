@@ -1,7 +1,5 @@
-import AppRoutes from "./routes/AppRoutes";
+import LoginPage from "./pages/auth/LoginPage";
 
-function App() {
-  return <AppRoutes />;
+export default function App() {
+  return <LoginPage />;
 }
-
-export default App;
