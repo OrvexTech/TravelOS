@@ -99,3 +99,110 @@
 }
 
 }
+
+.password-box{
+  position:relative;
+}
+
+.password-box input{
+  width:100%;
+  padding-right:45px;
+}
+
+.password-box span{
+  position:absolute;
+  right:15px;
+  top:50%;
+  transform:translateY(-50%);
+  cursor:pointer;
+  color:#666;
+  font-size:18px;
+}
+
+.password-box span:hover{
+  color:#2563eb;
+}
+
+.login-options{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+  font-size:14px;
+}
+
+.login-options label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  white-space: nowrap;
+}
+
+.login-options label{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.login-options input[type="checkbox"]{
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+
+.login-options label span{
+  display: flex;
+  align-items: center;
+}
+.input-box{
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.input-box input{
+  width: 100%;
+  padding-left: 42px;
+}
+
+.input-icon{
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #666;
+  font-size: 15px;
+}
+
+.password-box{
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.password-box .input-icon{
+  left: 14px;
+}
+
+.password-box input{
+  width: 100%;
+  padding-left: 42px;
+  padding-right: 45px;
+}
+
+.password-box span{
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #666;
+  font-size: 18px;
+}
+
+.password-box span:hover{
+  color: #2563eb;
+}

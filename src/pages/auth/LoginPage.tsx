@@ -1,6 +1,9 @@
+import { useState } from "react";
+import { FaEye, FaEyeSlash, FaEnvelope, FaLock } from "react-icons/fa";
 import "./LoginPage.css";
 
 export default function LoginPage() {
+    const [showPassword, setShowPassword] = useState(false);
   return (
     <div className="login-container">
       {/* Left Side */}
@@ -26,15 +29,46 @@ export default function LoginPage() {
 
           <p>Please sign in to continue.</p>
 
-          <input
-            type="email"
-            placeholder="Email Address"
-          />
+          <div className="input-box">
 
-          <input
-            type="password"
-            placeholder="Password"
-          />
+  <FaEnvelope className="input-icon" />
+
+  <input
+    type="email"
+    placeholder="Email Address"
+  />
+
+</div>
+
+          <div className="password-box">
+            <FaLock className="input-icon" />
+
+  <input
+    type={showPassword ? "text" : "password"}
+    placeholder="Password"
+    style={{ paddingLeft: "42px" }}
+  />
+
+  <span onClick={() => setShowPassword(!showPassword)}>
+    {showPassword ? <FaEyeSlash /> : <FaEye />}
+  </span>
+
+</div>
+
+<div className="login-options">
+
+  <label>
+  <input type="checkbox" />
+  <span>Remember Me</span>
+</label>
+
+  <a href="#">
+
+    Forgot Password?
+
+  </a>
+
+</div>
 
           <button>
             Sign In
