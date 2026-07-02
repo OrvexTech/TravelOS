@@ -1,9 +1,27 @@
+import { supabase } from "../../lib/supabase";
 import { useState } from "react";
 import { FaEye, FaEyeSlash, FaEnvelope, FaLock } from "react-icons/fa";
 import "./LoginPage.css";
 
 export default function LoginPage() {
     const [showPassword, setShowPassword] = useState(false);
+    const [email, setEmail] = useState("");
+const [password, setPassword] = useState("");
+const handleLogin = async () => {
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  console.log("Login Success", data);
+
+};
   return (
     <div className="login-container">
       {/* Left Side */}
@@ -34,9 +52,11 @@ export default function LoginPage() {
   <FaEnvelope className="input-icon" />
 
   <input
-    type="email"
-    placeholder="Email Address"
-  />
+  type="email"
+  placeholder="Email Address"
+  value={email}
+  onChange={(e) => setEmail(e.target.value)}
+/>
 
 </div>
 
@@ -44,10 +64,12 @@ export default function LoginPage() {
             <FaLock className="input-icon" />
 
   <input
-    type={showPassword ? "text" : "password"}
-    placeholder="Password"
-    style={{ paddingLeft: "42px" }}
-  />
+  type={showPassword ? "text" : "password"}
+  placeholder="Password"
+  value={password}
+  onChange={(e) => setPassword(e.target.value)}
+  style={{ paddingLeft: "42px" }}
+/>
 
   <span onClick={() => setShowPassword(!showPassword)}>
     {showPassword ? <FaEyeSlash /> : <FaEye />}
@@ -70,9 +92,9 @@ export default function LoginPage() {
 
 </div>
 
-          <button>
-            Sign In
-          </button>
+          <button onClick={handleLogin}>
+  Sign In
+</button>
 
         </div>
 

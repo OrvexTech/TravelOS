@@ -13,7 +13,14 @@
 
 .login-left{
   flex:1;
-  background:linear-gradient(135deg,#0f172a,#1d4ed8);
+  background:
+    linear-gradient(rgba(10,25,60,.65), rgba(10,25,60,.65)),
+    url("/images/login-bg.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
   color:#fff;
   display:flex;
   align-items:center;
