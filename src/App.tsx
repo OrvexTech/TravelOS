@@ -1,5 +1,5 @@
-import LoginPage from "./pages/auth/LoginPage";
+import AppRoutes from "./routes/AppRoutes";
 
 export default function App() {
-  return <LoginPage />;
+  return <AppRoutes />;
 }

@@ -1,27 +1,33 @@
-import { supabase } from "../../lib/supabase";
 import { useState } from "react";
 import { FaEye, FaEyeSlash, FaEnvelope, FaLock } from "react-icons/fa";
+import { supabase } from "../../lib/supabase";
 import "./LoginPage.css";
 
 export default function LoginPage() {
-    const [showPassword, setShowPassword] = useState(false);
-    const [email, setEmail] = useState("");
-const [password, setPassword] = useState("");
-const handleLogin = async () => {
+  const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  });
+  const handleLogin = async () => {
+    if (!email || !password) {
+      alert("Please enter Email and Password.");
+      return;
+    }
 
-  if (error) {
-    alert(error.message);
-    return;
-  }
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
 
-  console.log("Login Success", data);
+    if (error) {
+      alert(error.message);
+      return;
+    }
 
-};
+    console.log("Login Success:", data);
+    alert("Login Successful!");
+  };
+
   return (
     <div className="login-container">
       {/* Left Side */}
@@ -40,66 +46,69 @@ const handleLogin = async () => {
 
       {/* Right Side */}
       <div className="login-right">
-
         <div className="login-card">
 
           <h2>Welcome Back</h2>
 
           <p>Please sign in to continue.</p>
 
+          {/* Email */}
           <div className="input-box">
 
-  <FaEnvelope className="input-icon" />
+            <FaEnvelope className="input-icon" />
 
-  <input
-  type="email"
-  placeholder="Email Address"
-  value={email}
-  onChange={(e) => setEmail(e.target.value)}
-/>
+            <input
+              type="email"
+              placeholder="Email Address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
 
-</div>
+          </div>
 
+          {/* Password */}
           <div className="password-box">
+
             <FaLock className="input-icon" />
 
-  <input
-  type={showPassword ? "text" : "password"}
-  placeholder="Password"
-  value={password}
-  onChange={(e) => setPassword(e.target.value)}
-  style={{ paddingLeft: "42px" }}
-/>
+            <input
+              type={showPassword ? "text" : "password"}
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
 
-  <span onClick={() => setShowPassword(!showPassword)}>
-    {showPassword ? <FaEyeSlash /> : <FaEye />}
-  </span>
+            <span
+              className="toggle-password"
+              onClick={() => setShowPassword(!showPassword)}
+            >
+              {showPassword ? <FaEyeSlash /> : <FaEye />}
+            </span>
 
-</div>
+          </div>
 
-<div className="login-options">
+          {/* Options */}
+          <div className="login-options">
 
-  <label>
-  <input type="checkbox" />
-  <span>Remember Me</span>
-</label>
+            <label>
 
-  <a href="#">
+              <input type="checkbox" />
 
-    Forgot Password?
+              <span>Remember Me</span>
 
-  </a>
+            </label>
 
-</div>
+            <a href="#">Forgot Password?</a>
 
+          </div>
+
+          {/* Button */}
           <button onClick={handleLogin}>
-  Sign In
-</button>
+            Sign In
+          </button>
 
         </div>
-
       </div>
-
     </div>
   );
 }
