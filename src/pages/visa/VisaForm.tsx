@@ -19,7 +19,6 @@ export default function VisaForm({
   const [visaType, setVisaType] = useState("Visit Visa");
   const [status, setStatus] = useState("Pending");
   const [officer, setOfficer] = useState("Waqar Ali");
-const [insurance, setInsurance] = useState("-");
 const [notes, setNotes] = useState("");
 
 const [embassyAppointment, setEmbassyAppointment] = useState("");
@@ -73,7 +72,7 @@ const [selling, setSelling] = useState(0);
   country,
   visaType,
 
-  insurance,
+
   embassyAppointment,
   passportCollection,
   travelDate,
@@ -123,44 +122,57 @@ const [selling, setSelling] = useState(0);
 
         <div className="form-body">
 
-          <input
-            type="text"
-            placeholder="Applicant Name"
-            value={applicant}
-            onChange={(e) =>
-              setApplicant(e.target.value)
-            }
-          />
+          <div>
+  <label>Applicant Name</label>
+  <div>
+  <label>Applicant Name</label>
 
-          <input
-            type="text"
-            placeholder="Passport Number"
-            value={passport}
-            onChange={(e) =>
-              setPassport(e.target.value)
-            }
-          />
+  <input
+    type="text"
+    value={applicant}
+    onChange={(e) =>
+      setApplicant(e.target.value)
+    }
+  />
+</div>
+</div>
 
-          <input
-            type="text"
-            placeholder="Country"
-            value={country}
-            onChange={(e) =>
-              setCountry(e.target.value)
-            }
-          />
+          <div>
+  <label>Passport Number</label>
+  <div>
+  <label>Passport Number</label>
+
+  <input
+    type="text"
+    value={passport}
+    onChange={(e) =>
+      setPassport(e.target.value)
+    }
+  />
+</div>
+</div>
+
+          <div>
+  <label>Country</label>
+
+  <input
+    type="text"
+    value={country}
+    onChange={(e) =>
+      setCountry(e.target.value)
+    }
+  />
+</div>
+<div>
+<label>Embassy Appointment</label>
+
 <input
-  type="text"
-  placeholder="Insurance Company"
-  value={insurance}
-  onChange={(e) => setInsurance(e.target.value)}
+type="date"
+value={embassyAppointment}
+onChange={(e)=>setEmbassyAppointment(e.target.value)}
 />
 
-<input
-  type="date"
-  value={embassyAppointment}
-  onChange={(e) => setEmbassyAppointment(e.target.value)}
-/>
+</div>
 
 <input
   type="date"
@@ -173,6 +185,7 @@ const [selling, setSelling] = useState(0);
   value={travelDate}
   onChange={(e) => setTravelDate(e.target.value)}
 />
+
           <select
             value={visaType}
             onChange={(e) =>
@@ -247,6 +260,36 @@ const [selling, setSelling] = useState(0);
               setOfficer(e.target.value)
             }
           />
+
+<div>
+  <label>Embassy Appointment</label>
+
+  <input
+    type="date"
+    value={embassyAppointment}
+    onChange={(e) => setEmbassyAppointment(e.target.value)}
+  />
+</div>
+
+<div>
+  <label>Passport Collection</label>
+
+  <input
+    type="date"
+    value={passportCollection}
+    onChange={(e) => setPassportCollection(e.target.value)}
+  />
+</div>
+
+<div>
+  <label>Travel Date</label>
+
+  <input
+    type="date"
+    value={travelDate}
+    onChange={(e) => setTravelDate(e.target.value)}
+  />
+</div>
           <textarea
   placeholder="Notes"
   value={notes}
@@ -274,7 +317,29 @@ const [selling, setSelling] = useState(0);
   readOnly
 />
         </div>
+<input
+  type="number"
+  placeholder="Visa Cost"
+  value={cost}
+  onChange={(e) => setCost(Number(e.target.value))}
+ />
 
+<input
+  type="number"
+  placeholder="Selling Price"
+  value={selling}
+  onChange={(e) => setSelling(Number(e.target.value))}
+ />
+
+<div className="profit-box">
+  <strong>
+    Profit :
+    <span>
+      {" "}
+      PKR {(selling - cost).toLocaleString()}
+    </span>
+  </strong>
+</div>
         <div className="form-footer">
 
           <button

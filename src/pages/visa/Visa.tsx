@@ -19,8 +19,6 @@ export type Visa = {
 
   visaType: string;
 
-  insurance: string;
-
   embassyAppointment: string;
 
   passportCollection: string;
@@ -67,8 +65,6 @@ const defaultData: Visa[] = [
     country: "Canada",
 
     visaType: "Visit Visa",
-
-    insurance: "Pending",
 
     embassyAppointment: "-",
 
@@ -222,78 +218,49 @@ export default function Visa() {
   };
 
   const handleSaveVisa = (
-    
-    data: Omit<Visa, "id" | "visaId" | "profit" | "createdDate" | "updatedDate">
-    
-  ) => {
+  data: Omit<Visa, "id" | "visaId" | "profit" | "createdDate" | "updatedDate">
+) => {
 
-    if (editingVisa) {
+  if (editingVisa) {
 
-      const updated = visas.map((item) =>
+    const updated = visas.map((item) =>
+      item.id === editingVisa.id
+        ? {
+            ...item,
+            ...data,
+            profit: data.selling - data.cost,
+            updatedDate: new Date().toISOString().slice(0, 10),
+          }
+        : item
+    );
 
-        item.id === editingVisa.id
-
-          ? {
-
-              ...item,
-
-              ...data,
-
-              profit:
-                data.selling - data.cost,
-
-              updatedDate:
-                new Date()
-                  .toISOString()
-                  .slice(0, 10),
-
-            }
-
-          : item
-
-      );
-
-      setVisas(updated);
-
-      setEditingVisa(null);
-
-      setShowForm(false);
-
-      return;
-
-    }
-
-    const today =
-      new Date()
-        .toISOString()
-        .slice(0, 10);
-
-    const newVisa: Visa = {
-  id: Date.now(),
-
-  visaId: `VIS-${String(visas.length + 1).padStart(4, "0")}`,
-
-  applicant: visa.applicant,
-      visaId:
-        generateVisaId(data.country),
-
-      ...data,
-
-      profit:
-        data.selling - data.cost,
-
-      createdDate: "",
-updatedDate: "",
-
-    };
-
-    setVisas([...visas, newVisa]);
-
+    setVisas(updated);
+    setEditingVisa(null);
     setShowForm(false);
+    return;
+  }
 
+  const today = new Date().toISOString().slice(0, 10);
+
+  const newVisa: Visa = {
+    id: Date.now(),
+
+    visaId: generateVisaId(data.country),
+
+    ...data,
+
+    profit: data.selling - data.cost,
+
+    createdDate: today,
+
+    updatedDate: today,
   };
 
-  const handleDeleteVisa = (
+  setVisas([...visas, newVisa]);
+
+  setShowForm(false);
+};
+const handleDeleteVisa = (
     id: number
   ) => {
 
