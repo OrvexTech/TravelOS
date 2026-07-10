@@ -1,0 +1,174 @@
+/* ==========================
+   OVERLAY
+========================== */
+
+.form-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.55);
+    backdrop-filter:blur(6px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+/* ==========================
+   MODAL
+========================== */
+
+.form-modal{
+    width:700px;
+    max-width:95%;
+    background:#fff;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 25px 60px rgba(0,0,0,.20);
+    animation:popup .25s ease;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.form-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 28px;
+    border-bottom:1px solid #edf2f7;
+}
+
+.form-header h2{
+    margin:0;
+    color:#0f172a;
+    font-size:24px;
+}
+
+.close-btn{
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:50%;
+    background:#f1f5f9;
+    cursor:pointer;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.close-btn:hover{
+    background:#e2e8f0;
+}
+
+/* ==========================
+   BODY
+========================== */
+
+.form-body{
+    padding:28px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.form-body input,
+.form-body select{
+    width:100%;
+    padding:13px 14px;
+    border:1px solid #dbe4ef;
+    border-radius:10px;
+    font-size:14px;
+    background:#fff;
+    transition:.25s;
+    box-sizing:border-box;
+}
+
+.form-body input:focus,
+.form-body select:focus{
+    outline:none;
+    border-color:#2563eb;
+    box-shadow:0 0 0 4px rgba(37,99,235,.10);
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+.form-footer{
+    display:flex;
+    justify-content:flex-end;
+    gap:12px;
+    padding:20px 28px;
+    border-top:1px solid #edf2f7;
+}
+
+.cancel-btn{
+    border:none;
+    background:#e5e7eb;
+    padding:12px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.cancel-btn:hover{
+    background:#d1d5db;
+}
+
+.save-btn{
+    border:none;
+    background:#2563eb;
+    color:white;
+    padding:12px 24px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.save-btn:hover{
+    background:#1d4ed8;
+}
+
+/* ==========================
+   ANIMATION
+========================== */
+
+@keyframes popup{
+
+from{
+
+transform:scale(.92);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media(max-width:700px){
+
+.form-body{
+
+grid-template-columns:1fr;
+
+}
+
+.form-modal{
+
+width:95%;
+
+}
+
+}

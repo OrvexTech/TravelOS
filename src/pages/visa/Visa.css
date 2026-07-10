@@ -1,0 +1,250 @@
+/* ===========================
+   VISA PAGE
+=========================== */
+
+.visa-page{
+    width:100%;
+    padding:30px;
+    box-sizing:border-box;
+}
+
+/* ===========================
+   DASHBOARD
+=========================== */
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.dashboard-card{
+    background:#fff;
+    border-radius:16px;
+    padding:22px;
+    box-shadow:0 10px 25px rgba(0,0,0,.06);
+    transition:.25s;
+    border-left:5px solid #2563eb;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-4px);
+}
+
+.dashboard-card h3{
+    margin:0;
+    font-size:34px;
+    color:#111827;
+}
+
+.dashboard-card span{
+    color:#64748b;
+    font-size:14px;
+}
+
+.dashboard-card.pending{
+    border-left-color:#f59e0b;
+}
+
+.dashboard-card.approved{
+    border-left-color:#10b981;
+}
+
+.dashboard-card.rejected{
+    border-left-color:#ef4444;
+}
+
+/* ===========================
+   HEADER
+=========================== */
+
+.visa-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+}
+
+.visa-header h2{
+    margin:0;
+    font-size:30px;
+    color:#0f172a;
+}
+
+.visa-header p{
+    margin-top:6px;
+    color:#64748b;
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.add-btn{
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:13px 22px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.25s;
+}
+
+.add-btn:hover{
+    background:#1d4ed8;
+}
+
+/* ===========================
+   SEARCH
+=========================== */
+
+.search-box{
+    width:100%;
+    padding:14px 18px;
+    border:1px solid #dbe4ef;
+    border-radius:12px;
+    margin-bottom:25px;
+    font-size:15px;
+    background:#fff;
+    transition:.25s;
+}
+
+.search-box:focus{
+    outline:none;
+    border-color:#2563eb;
+    box-shadow:0 0 0 4px rgba(37,99,235,.12);
+}
+
+/* ===========================
+   TABLE
+=========================== */
+
+.customer-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,.06);
+}
+
+.customer-table thead{
+    background:#2563eb;
+}
+
+.customer-table th{
+    color:#fff;
+    text-align:left;
+    padding:16px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.customer-table td{
+    padding:16px;
+    border-bottom:1px solid #eef2f7;
+    color:#374151;
+}
+
+.customer-table tbody tr:hover{
+    background:#f8fbff;
+}
+
+/* ===========================
+   STATUS
+=========================== */
+
+.status-badge{
+    background:#fef3c7;
+    color:#92400e;
+    padding:7px 14px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:600;
+}
+
+/* ===========================
+   ACTION BUTTONS
+=========================== */
+
+.edit-btn{
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-right:8px;
+    transition:.25s;
+}
+
+.edit-btn:hover{
+    background:#1d4ed8;
+}
+
+.delete-btn{
+    background:#dc2626;
+    color:#fff;
+    border:none;
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.delete-btn:hover{
+    background:#b91c1c;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:1100px){
+
+.dashboard-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:700px){
+
+.dashboard-grid{
+grid-template-columns:1fr;
+}
+
+.visa-header{
+flex-direction:column;
+align-items:flex-start;
+gap:15px;
+}
+
+.customer-table{
+display:block;
+overflow-x:auto;
+}
+
+}
+
+/* ===========================
+   FIX MAIN LAYOUT
+=========================== */
+
+.main{
+    flex:1;
+    overflow:auto;
+}
+
+.content{
+    width:100%;
+    padding:30px;
+    box-sizing:border-box;
+}
+
+.visa-page{
+    max-width:100%;
+}
