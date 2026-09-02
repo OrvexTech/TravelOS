@@ -1,3 +1,4 @@
+import Invoices from "../pages/Invoices/Invoices";
 import { Routes, Route } from "react-router-dom";
 import MainLayout from "../assets/components/layout/MainLayout";
 
@@ -8,8 +9,10 @@ import Passport from "../pages/passport/Passport";
 import Documents from "../pages/documents/Documents";
 import Staff from "../pages/staff/Staff";
 import Reports from "../pages/reports/Reports";
+import ClientDocuments from "../pages/client-documents/ClientDocuments";
+import AlertsReminders from "../pages/alerts/AlertsReminders";
 import Settings from "../pages/settings/Settings";
-
+import Tickets from "../pages/Tickets";
 export default function AppRoutes() {
   return (
     <Routes>
@@ -20,6 +23,8 @@ export default function AppRoutes() {
 
         <Route path="/customers" element={<Customers />} />
 
+        <Route path="/invoices" element={<Invoices />} />
+
         <Route path="/visa" element={<Visa />} />
 
         <Route path="/passport" element={<Passport />} />
@@ -28,7 +33,19 @@ export default function AppRoutes() {
 
         <Route path="/staff" element={<Staff />} />
 
+        <Route path="/tickets" element={<Tickets />} />
+
         <Route path="/reports" element={<Reports />} />
+
+        <Route
+  path="/client-documents"
+  element={<ClientDocuments />}
+/>
+
+<Route
+  path="/alerts"
+  element={<AlertsReminders />}
+/>
 
         <Route path="/settings" element={<Settings />} />
 

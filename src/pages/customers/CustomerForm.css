@@ -1,116 +1,836 @@
-.form-overlay{
-    position:fixed;
-    inset:0;
-    background:rgba(15,23,42,.55);
-    backdrop-filter:blur(6px);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    z-index:999;
+/* =========================================================
+   CUSTOMER FORM MODAL
+========================================================= */
+
+.form-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(6px);
+
+  animation: customerFormOverlayIn 0.2s ease;
 }
 
-.form-modal{
-    width:650px;
-    background:#fff;
-    border-radius:18px;
-    box-shadow:0 20px 60px rgba(0,0,0,.25);
-    overflow:hidden;
-    animation:popup .25s ease;
+
+/* =========================================================
+   FORM CONTAINER
+========================================================= */
+
+.form-modal > div {
+  width: 100%;
+  max-width: 620px;
+  max-height: calc(100vh - 48px);
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 18px;
+
+  box-shadow:
+    0 24px 70px rgba(15, 23, 42, 0.22),
+    0 8px 24px rgba(15, 23, 42, 0.10);
+
+  animation: customerFormModalIn 0.25s ease;
 }
 
-.form-header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:20px 25px;
-    border-bottom:1px solid #e5e7eb;
+
+/* =========================================================
+   FORM HEADER
+========================================================= */
+
+.form-header {
+  min-height: 78px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 18px 24px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f8fafc 0%,
+      #eef4ff 100%
+    );
+
+  border-bottom: 1px solid #e2e8f0;
 }
 
-.form-header h2{
-    margin:0;
-    font-size:24px;
-    color:#1e293b;
+
+.form-header h2 {
+  margin: 0;
+
+  color: #0f172a;
+
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  letter-spacing: -0.02em;
 }
 
-.close-btn{
-    border:none;
-    background:#f1f5f9;
-    width:40px;
-    height:40px;
-    border-radius:50%;
-    cursor:pointer;
-    font-size:20px;
-    font-weight:bold;
+
+/* =========================================================
+   CLOSE BUTTON
+========================================================= */
+
+.close-btn {
+  width: 38px;
+  height: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  color: #64748b;
+
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.close-btn:hover{
-    background:#e2e8f0;
+
+.close-btn:hover {
+  background: #fef2f2;
+
+  color: #dc2626;
+
+  border-color: #fecaca;
+
+  transform: rotate(90deg);
+
+  box-shadow:
+    0 4px 12px rgba(220, 38, 38, 0.10);
 }
 
-.form-body{
-    padding:25px;
+
+.close-btn:active {
+  transform: rotate(90deg) scale(0.94);
 }
 
-.form-body input{
-    width:100%;
-    padding:14px;
-    border:1px solid #d1d5db;
-    border-radius:10px;
-    margin-bottom:16px;
-    font-size:15px;
-    transition:.3s;
+
+/* =========================================================
+   FORM BODY
+========================================================= */
+
+.form-body {
+  flex: 1;
+
+  padding: 26px;
+
+  overflow-y: auto;
+
+  background: #ffffff;
 }
 
-.form-body input:focus{
-    border-color:#2563eb;
-    outline:none;
-    box-shadow:0 0 0 3px rgba(37,99,235,.15);
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.form-body input[type="text"],
+.form-body input[type="email"],
+.form-body input[type="tel"],
+.form-body input[type="number"],
+.form-body select,
+.form-body textarea {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  margin-bottom: 16px;
+
+  padding: 13px 15px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  color: #0f172a;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
 }
 
-.form-footer{
-    display:flex;
-    justify-content:flex-end;
-    gap:12px;
-    margin-top:15px;
+
+.form-body input::placeholder,
+.form-body textarea::placeholder {
+  color: #94a3b8;
+
+  font-weight: 400;
 }
 
-.cancel-btn{
-    background:#e2e8f0;
-    border:none;
-    padding:12px 22px;
-    border-radius:10px;
-    cursor:pointer;
-    font-weight:600;
+
+.form-body input:hover,
+.form-body select:hover,
+.form-body textarea:hover {
+  border-color: #94a3b8;
 }
 
-.cancel-btn:hover{
-    background:#cbd5e1;
+
+.form-body input:focus,
+.form-body select:focus,
+.form-body textarea:focus {
+  border-color: #2563eb;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.10);
 }
 
-.save-btn{
-    background:#2563eb;
-    color:#fff;
-    border:none;
-    padding:12px 22px;
-    border-radius:10px;
-    cursor:pointer;
-    font-weight:600;
+
+/* =========================================================
+   TEXTAREA
+========================================================= */
+
+.form-body textarea {
+  min-height: 110px;
+
+  resize: vertical;
+
+  line-height: 1.6;
 }
 
-.save-btn:hover{
-    background:#1d4ed8;
+
+/* =========================================================
+   SELECT
+========================================================= */
+
+.form-body select {
+  appearance: none;
+
+  padding-right: 42px;
+
+  background-image:
+    linear-gradient(45deg, transparent 50%, #64748b 50%),
+    linear-gradient(135deg, #64748b 50%, transparent 50%);
+
+  background-position:
+    calc(100% - 18px) 18px,
+    calc(100% - 13px) 18px;
+
+  background-size:
+    5px 5px,
+    5px 5px;
+
+  background-repeat: no-repeat;
 }
 
-@keyframes popup{
 
-from{
-transform:scale(.9);
-opacity:0;
+/* =========================================================
+   FORM GROUP
+========================================================= */
+
+.form-group {
+  width: 100%;
+
+  margin-bottom: 16px;
 }
 
-to{
-transform:scale(1);
-opacity:1;
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #334155;
+
+  font-size: 13px;
+  font-weight: 600;
 }
 
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  margin-bottom: 0;
+}
+
+
+/* =========================================================
+   TWO COLUMN FORM
+========================================================= */
+
+.form-row {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+
+.form-row .form-group {
+  min-width: 0;
+}
+
+
+/* =========================================================
+   FULL WIDTH FIELD
+========================================================= */
+
+.form-full {
+  grid-column: 1 / -1;
+}
+
+
+/* =========================================================
+   PHONE INPUT
+========================================================= */
+
+.form-body input[name="phone"] {
+  letter-spacing: 0.02em;
+}
+
+
+/* =========================================================
+   FILE INPUT
+   Kept ready for future photo/document support.
+========================================================= */
+
+.form-body input[type="file"] {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  margin-bottom: 16px;
+
+  padding: 10px;
+
+  border: 1px dashed #94a3b8;
+  border-radius: 10px;
+
+  background: #f8fafc;
+
+  color: #475569;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+
+.form-body input[type="file"]:hover {
+  border-color: #2563eb;
+
+  background: #eff6ff;
+}
+
+
+.form-body input[type="file"]::file-selector-button {
+  margin-right: 10px;
+
+  padding: 8px 12px;
+
+  border: 0;
+  border-radius: 7px;
+
+  background: #2563eb;
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+
+.form-body input[type="file"]::file-selector-button:hover {
+  background: #1d4ed8;
+}
+
+
+/* =========================================================
+   BUTTON FOOTER
+========================================================= */
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 10px;
+
+  padding: 18px 24px;
+
+  background: #f8fafc;
+
+  border-top: 1px solid #e2e8f0;
+}
+
+
+/* =========================================================
+   CANCEL BUTTON
+========================================================= */
+
+.cancel-btn {
+  min-width: 105px;
+
+  padding: 11px 18px;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  color: #475569;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.cancel-btn:hover {
+  background: #f1f5f9;
+
+  border-color: #94a3b8;
+
+  color: #1e293b;
+}
+
+
+.cancel-btn:active {
+  transform: scale(0.97);
+}
+
+
+/* =========================================================
+   SAVE BUTTON
+========================================================= */
+
+.save-btn {
+  min-width: 145px;
+
+  padding: 11px 20px;
+
+  border: 1px solid #2563eb;
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #2563eb,
+      #1d4ed8
+    );
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 12px rgba(37, 99, 235, 0.18);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+.save-btn:hover {
+  background:
+    linear-gradient(
+      135deg,
+      #1d4ed8,
+      #1e40af
+    );
+
+  box-shadow:
+    0 7px 18px rgba(37, 99, 235, 0.25);
+
+  transform: translateY(-1px);
+}
+
+
+.save-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+
+/* =========================================================
+   BUTTON DISABLED
+========================================================= */
+
+.save-btn:disabled,
+.cancel-btn:disabled,
+.close-btn:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+.form-body::-webkit-scrollbar {
+  width: 7px;
+}
+
+
+.form-body::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+
+.form-body::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+
+  border-radius: 10px;
+}
+
+
+.form-body::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+
+/* =========================================================
+   VALIDATION / ERROR
+========================================================= */
+
+.form-error {
+  margin-top: -8px;
+  margin-bottom: 14px;
+
+  color: #dc2626;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+.input-error {
+  border-color: #ef4444 !important;
+
+  background: #fffafa !important;
+}
+
+
+.input-error:focus {
+  box-shadow:
+    0 0 0 3px rgba(239, 68, 68, 0.10) !important;
+}
+
+
+/* =========================================================
+   SUCCESS MESSAGE
+========================================================= */
+
+.form-success {
+  margin-bottom: 16px;
+
+  padding: 10px 12px;
+
+  border: 1px solid #bbf7d0;
+  border-radius: 9px;
+
+  background: #f0fdf4;
+
+  color: #166534;
+
+  font-size: 13px;
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes customerFormOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+@keyframes customerFormModalIn {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(12px)
+      scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .form-modal {
+    padding: 14px;
+  }
+
+
+  .form-modal > div {
+    max-height:
+      calc(100vh - 28px);
+
+    border-radius: 15px;
+  }
+
+
+  .form-header {
+    min-height: 68px;
+
+    padding: 16px 18px;
+  }
+
+
+  .form-header h2 {
+    font-size: 18px;
+  }
+
+
+  .form-body {
+    padding: 20px 18px;
+  }
+
+
+  .form-row {
+    grid-template-columns: 1fr;
+
+    gap: 0;
+  }
+
+
+  .form-full {
+    grid-column: auto;
+  }
+
+
+  .form-actions {
+    padding: 15px 18px;
+
+    flex-direction: column-reverse;
+
+    align-items: stretch;
+  }
+
+
+  .cancel-btn,
+  .save-btn {
+    width: 100%;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+
+  .form-modal {
+    padding: 8px;
+  }
+
+
+  .form-modal > div {
+    max-height:
+      calc(100vh - 16px);
+
+    border-radius: 13px;
+  }
+
+
+  .form-header {
+    padding: 14px;
+  }
+
+
+  .form-body {
+    padding: 16px 14px;
+  }
+
+
+  .form-actions {
+    padding: 13px 14px;
+  }
+
+
+  .close-btn {
+    width: 34px;
+    height: 34px;
+
+    font-size: 22px;
+  }
+
+}
+
+/* =========================================================
+   CUSTOMER FORM - MODAL FIX
+   DO NOT REMOVE EXISTING CUSTOMER FORM CSS
+========================================================= */
+
+.customer-form-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+
+  width: 100vw !important;
+  height: 100vh !important;
+
+  background: rgba(15, 23, 42, 0.58) !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 20px !important;
+  box-sizing: border-box !important;
+
+  z-index: 999999 !important;
+
+  overflow-y: auto !important;
+
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+
+/* Modal itself */
+.customer-form-overlay .form-modal {
+  position: relative !important;
+
+  top: auto !important;
+  left: auto !important;
+
+  transform: none !important;
+
+  width: min(720px, 100%) !important;
+
+  max-height: calc(100vh - 40px) !important;
+
+  margin: auto !important;
+
+  z-index: 1000000 !important;
+
+  flex-shrink: 0 !important;
+
+  overflow: hidden !important;
+
+  animation: customerFormModalFixed 0.2s ease-out !important;
+}
+
+
+/* Remove old pseudo overlay if existing CSS has one */
+.customer-form-overlay .form-modal::before {
+  display: none !important;
+}
+
+
+@keyframes customerFormModalFixed {
+  from {
+    opacity: 0;
+    transform: scale(0.96) !important;
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) !important;
+  }
+}
+
+
+/* Mobile */
+@media (max-width: 700px) {
+
+  .customer-form-overlay {
+    padding: 10px !important;
+  }
+
+  .customer-form-overlay .form-modal {
+    width: 100% !important;
+
+    max-height: calc(100vh - 20px) !important;
+
+    border-radius: 14px !important;
+  }
 }

@@ -140,3 +140,507 @@
   font-weight: 600;
   display: inline-block;
 }
+
+/* =========================================================
+PASSPORT DETAILS — EXCEL / PROFESSIONAL GRID STYLE
+========================================================= */
+
+.passport-overlay {
+position: fixed;
+inset: 0;
+z-index: 10000;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+padding: 20px;
+box-sizing: border-box;
+
+background: rgba(15, 23, 42, 0.68);
+backdrop-filter: blur(5px);
+}
+
+/* =========================================================
+MAIN MODAL
+========================================================= */
+
+.passport-view-modal {
+width: min(950px, 96vw);
+max-width: 950px;
+max-height: 91vh;
+
+display: flex;
+flex-direction: column;
+
+overflow: hidden;
+
+background: #ffffff;
+
+border: 1px solid #cbd5e1;
+border-radius: 10px;
+
+box-shadow:
+0 20px 55px rgba(15, 23, 42, 0.30);
+}
+
+/* =========================================================
+HEADER
+========================================================= */
+
+.passport-modal-header {
+min-height: 72px;
+
+display: flex;
+align-items: center;
+justify-content: space-between;
+
+padding: 15px 20px;
+
+box-sizing: border-box;
+
+background: #1f4e78;
+
+border-bottom: 2px solid #173a5c;
+}
+
+.passport-modal-header h2 {
+margin: 0;
+
+color: #ffffff;
+
+font-size: 21px;
+font-weight: 800;
+}
+
+.passport-modal-header p {
+margin: 4px 0 0;
+
+color: #dbeafe;
+
+font-size: 11px;
+font-weight: 600;
+}
+
+/* =========================================================
+CLOSE BUTTON
+========================================================= */
+
+.passport-close-btn {
+width: 34px;
+height: 34px;
+
+display: flex;
+align-items: center;
+justify-content: center;
+
+border: 1px solid rgba(255,255,255,0.45);
+border-radius: 6px;
+
+background: rgba(255,255,255,0.12);
+color: #ffffff;
+
+font-size: 21px;
+
+cursor: pointer;
+
+transition: all 0.2s ease;
+}
+
+.passport-close-btn:hover {
+background: #ffffff;
+color: #1f4e78;
+}
+
+/* =========================================================
+BODY
+========================================================= */
+
+.passport-view-body {
+flex: 1;
+
+overflow-y: auto;
+
+padding: 18px 20px;
+
+background: #f3f6fa;
+
+box-sizing: border-box;
+}
+
+/* =========================================================
+SECTION
+========================================================= */
+
+.passport-view-section {
+margin-bottom: 18px;
+
+background: #ffffff;
+
+border: 1px solid #b8c5d3;
+border-radius: 4px;
+
+overflow: hidden;
+
+box-shadow:
+0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.passport-view-section h3 {
+margin: 0;
+
+padding: 10px 13px;
+
+color: #ffffff;
+
+background: #2563eb;
+
+border-bottom: 1px solid #1d4ed8;
+
+font-size: 13px;
+font-weight: 800;
+
+letter-spacing: 0.1px;
+}
+
+/* =========================================================
+GRID — EXCEL STYLE
+========================================================= */
+
+.passport-view-grid {
+display: grid;
+
+grid-template-columns:
+repeat(2, minmax(0, 1fr));
+
+width: 100%;
+
+border-left: 1px solid #d6dee8;
+}
+
+/* Every cell */
+
+.passport-view-grid > div {
+min-width: 0;
+
+display: grid;
+
+grid-template-columns: 42% 58%;
+
+align-items: center;
+
+min-height: 45px;
+
+padding: 0;
+
+box-sizing: border-box;
+
+background: #ffffff;
+
+border-right: 1px solid #d6dee8;
+border-bottom: 1px solid #d6dee8;
+}
+
+/* Alternate row/cell color */
+
+.passport-view-grid > div:nth-child(4n + 1),
+.passport-view-grid > div:nth-child(4n + 2) {
+background: #f8fbff;
+}
+
+/* Label */
+
+.passport-view-grid span {
+height: 100%;
+
+display: flex;
+align-items: center;
+
+padding: 8px 10px;
+
+box-sizing: border-box;
+
+color: #475569;
+
+background: #eef4fb;
+
+border-right: 1px solid #d6dee8;
+
+font-size: 10px;
+font-weight: 750;
+
+text-transform: uppercase;
+
+letter-spacing: 0.25px;
+}
+
+/* Value */
+
+.passport-view-grid strong {
+min-width: 0;
+
+padding: 8px 11px;
+
+box-sizing: border-box;
+
+color: #172033;
+
+font-size: 12px;
+font-weight: 700;
+
+line-height: 1.35;
+
+overflow-wrap: anywhere;
+}
+
+/* =========================================================
+STATUS BADGES
+========================================================= */
+
+.passport-view-grid .text-normal,
+.passport-view-grid .text-warning,
+.passport-view-grid .text-expired {
+width: fit-content;
+
+margin: 7px 10px;
+
+padding: 5px 11px;
+
+border-radius: 4px;
+
+font-size: 10px;
+font-weight: 800;
+
+text-align: center;
+}
+
+.passport-view-grid .text-normal {
+color: #166534;
+
+background: #dcfce7;
+
+border: 1px solid #86efac;
+}
+
+.passport-view-grid .text-warning {
+color: #92400e;
+
+background: #fef3c7;
+
+border: 1px solid #fcd34d;
+}
+
+.passport-view-grid .text-expired {
+color: #991b1b;
+
+background: #fee2e2;
+
+border: 1px solid #fca5a5;
+}
+
+/* =========================================================
+EXPIRY ALERT
+========================================================= */
+
+.passport-expiry-alert {
+display: grid;
+
+grid-template-columns: 220px 1fr;
+
+align-items: center;
+
+margin: 12px 0;
+
+border-radius: 4px;
+
+overflow: hidden;
+
+font-size: 11px;
+}
+
+.passport-expiry-alert strong {
+padding: 11px 13px;
+
+font-weight: 800;
+}
+
+.passport-expiry-alert span {
+padding: 11px 13px;
+
+line-height: 1.4;
+}
+
+.passport-expiry-alert.warning {
+color: #92400e;
+
+background: #fff7d6;
+
+border: 1px solid #f4d06f;
+}
+
+.passport-expiry-alert.warning strong {
+background: #fde68a;
+}
+
+.passport-expiry-alert.expired {
+color: #991b1b;
+
+background: #ffe4e6;
+
+border: 1px solid #fca5a5;
+}
+
+.passport-expiry-alert.expired strong {
+background: #fecaca;
+}
+
+/* =========================================================
+FOOTER
+========================================================= */
+
+.passport-modal-footer {
+min-height: 60px;
+
+display: flex;
+
+align-items: center;
+justify-content: flex-end;
+
+gap: 8px;
+
+padding: 10px 20px;
+
+box-sizing: border-box;
+
+background: #eef3f8;
+
+border-top: 1px solid #cbd5e1;
+}
+
+/* =========================================================
+CLOSE BUTTON
+========================================================= */
+
+.passport-modal-close {
+height: 34px;
+
+padding: 0 17px;
+
+border: 1px solid #b8c5d3;
+border-radius: 5px;
+
+background: #ffffff;
+
+color: #475569;
+
+font-size: 11px;
+font-weight: 700;
+
+cursor: pointer;
+
+transition: all 0.2s ease;
+}
+
+.passport-modal-close:hover {
+background: #e8eef5;
+
+border-color: #94a3b8;
+
+color: #1e293b;
+}
+
+/* =========================================================
+PRINT BUTTON
+========================================================= */
+
+.passport-modal-print {
+height: 34px;
+
+padding: 0 18px;
+
+border: 1px solid #1d4ed8;
+border-radius: 5px;
+
+background: #2563eb;
+
+color: #ffffff;
+
+font-size: 11px;
+font-weight: 750;
+
+cursor: pointer;
+
+box-shadow:
+0 2px 6px rgba(37, 99, 235, 0.20);
+
+transition: all 0.2s ease;
+}
+
+.passport-modal-print:hover {
+background: #1d4ed8;
+
+box-shadow:
+0 4px 10px rgba(37, 99, 235, 0.28);
+}
+
+/* =========================================================
+SCROLLBAR
+========================================================= */
+
+.passport-view-body::-webkit-scrollbar {
+width: 8px;
+}
+
+.passport-view-body::-webkit-scrollbar-track {
+background: #e8eef5;
+}
+
+.passport-view-body::-webkit-scrollbar-thumb {
+background: #94a3b8;
+
+border-radius: 4px;
+}
+
+.passport-view-body::-webkit-scrollbar-thumb:hover {
+background: #64748b;
+}
+
+/* =========================================================
+MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+.passport-overlay {
+padding: 8px;
+}
+
+.passport-view-modal {
+width: 100%;
+max-height: 95vh;
+}
+
+.passport-modal-header {
+padding: 14px 16px;
+}
+
+.passport-view-body {
+padding: 12px;
+}
+
+.passport-view-grid {
+grid-template-columns: 1fr;
+}
+
+.passport-view-grid > div {
+grid-template-columns: 40% 60%;
+}
+
+.passport-expiry-alert {
+grid-template-columns: 1fr;
+}
+
+.passport-modal-footer {
+padding: 10px 12px;
+}
+}

@@ -2,10 +2,32 @@ import "./VisaForm.css";
 import { useEffect, useState } from "react";
 import type { Visa } from "./Visa";
 
+type PassportLookup = {
+  id: number;
+  customerId?: string;
+  customerName?: string;
+  passportNumber?: string;
+  nationality?: string;
+  gender?: string;
+  dateOfBirth?: string;
+  issueDate?: string;
+  expiryDate?: string;
+  cnic?: string;
+  mobile?: string;
+  email?: string;
+};
+
 type Props = {
   visa: Visa | null;
+    customerId?: string;
   onClose: () => void;
-  onSave: (visa: Omit<Visa, "id">) => void;
+
+ onSave: (
+  visa: Omit<
+    Visa,
+    "id" | "visaId" | "profit" | "createdDate" | "updatedDate"
+  >
+) => void;
 };
 
 export default function VisaForm({
@@ -13,336 +35,951 @@ export default function VisaForm({
   onClose,
   onSave,
 }: Props) {
-  const [applicant, setApplicant] = useState("");
-  const [passport, setPassport] = useState("");
-  const [country, setCountry] = useState("");
-  const [visaType, setVisaType] = useState("Visit Visa");
-  const [status, setStatus] = useState("Pending");
-  const [officer, setOfficer] = useState("Waqar Ali");
-const [notes, setNotes] = useState("");
+  /* =====================================================
+     BASIC VISA INFORMATION
+  ===================================================== */
 
-const [embassyAppointment, setEmbassyAppointment] = useState("");
+  const [applicant, setApplicant] =
+    useState("");
 
-const [passportCollection, setPassportCollection] = useState("");
+  const [passport, setPassport] =
+    useState("");
 
-const [travelDate, setTravelDate] = useState("");
+  const [country, setCountry] =
+    useState("");
 
-const [arrivalCard, setArrivalCard] = useState("-");
+  const [selectedPassportId, setSelectedPassportId] =
+    useState("");
 
-const [arrivalStatus, setArrivalStatus] = useState("-");
+  /* =====================================================
+     VISA INFORMATION
+  ===================================================== */
 
-const [reportingRequired, setReportingRequired] = useState("-");
+  const [visaType, setVisaType] =
+    useState("Visit Visa");
 
-const [reportingStatus, setReportingStatus] = useState("-");
+  const [status, setStatus] =
+    useState("Pending");
 
-const [cost, setCost] = useState(0);
+  const [officer, setOfficer] =
+    useState("Waqar Ali");
 
-const [selling, setSelling] = useState(0);
+  /* =====================================================
+     EMBASSY & TRAVEL
+  ===================================================== */
+
+  const [embassyAppointment, setEmbassyAppointment] =
+    useState("");
+
+  const [passportCollection, setPassportCollection] =
+    useState("");
+
+  const [travelDate, setTravelDate] =
+    useState("");
+
+  /* =====================================================
+     ARRIVAL & REPORTING
+  ===================================================== */
+
+  const [arrivalCard, setArrivalCard] =
+    useState("No");
+
+  const [arrivalStatus, setArrivalStatus] =
+    useState("Pending");
+
+  const [reportingRequired, setReportingRequired] =
+    useState("No");
+
+  const [reportingStatus, setReportingStatus] =
+    useState("Pending");
+
+  /* =====================================================
+     ADDITIONAL INFORMATION
+  ===================================================== */
+
+  const [notes, setNotes] =
+    useState("");
+
+  /* =====================================================
+     FINANCIAL
+  ===================================================== */
+
+  const [cost, setCost] =
+    useState(0);
+
+  const [selling, setSelling] =
+    useState(0);
+
+  /* =====================================================
+     LOAD VISA / RESET FORM
+  ===================================================== */
+
   useEffect(() => {
-    if (visa) {
-      setApplicant(visa.applicant);
-      setPassport(visa.passport);
-      setCountry(visa.country);
-      setVisaType(visa.visaType);
-      setStatus(visa.status);
-      setOfficer(visa.officer);
-    } else {
+    if (!visa) {
       setApplicant("");
       setPassport("");
       setCountry("");
+      setSelectedPassportId("");
+
       setVisaType("Visit Visa");
       setStatus("Pending");
       setOfficer("Waqar Ali");
-    }
-  }, [visa]);
 
-  const handleSave = () => {
-    if (
-      applicant.trim() === "" ||
-      passport.trim() === "" ||
-      country.trim() === ""
-    ) {
-      alert("Please fill all required fields.");
+      setEmbassyAppointment("");
+      setPassportCollection("");
+      setTravelDate("");
+
+      setArrivalCard("No");
+      setArrivalStatus("Pending");
+
+      setReportingRequired("No");
+      setReportingStatus("Pending");
+
+      setCost(0);
+      setSelling(0);
+
+      setNotes("");
+
       return;
     }
 
-  onSave({
-  applicant,
-  passport,
-  country,
-  visaType,
+    setApplicant(
+      visa.applicant || ""
+    );
 
+    setPassport(
+      visa.passport || ""
+    );
 
-  embassyAppointment,
-  passportCollection,
-  travelDate,
+    setCountry(
+      visa.country || ""
+    );
 
-  arrivalCard,
-  arrivalStatus,
+    setVisaType(
+      visa.visaType || "Visit Visa"
+    );
 
-  reportingRequired,
-  reportingStatus,
+    setStatus(
+      visa.status || "Pending"
+    );
 
-  status,
+    setOfficer(
+      visa.officer || "Waqar Ali"
+    );
 
-  cost,
-  selling,
-  profit: selling - cost,
+    setEmbassyAppointment(
+      visa.embassyAppointment || ""
+    );
 
-  visaId: "",
+    setPassportCollection(
+      visa.passportCollection || ""
+    );
 
-  createdDate: "",
+    setTravelDate(
+      visa.travelDate || ""
+    );
 
-  updatedDate: "",
+    setArrivalCard(
+      visa.arrivalCard || "No"
+    );
 
-  notes,
+    setArrivalStatus(
+      visa.arrivalStatus || "Pending"
+    );
 
-  officer,
-});
+    setReportingRequired(
+      visa.reportingRequired || "No"
+    );
+
+    setReportingStatus(
+      visa.reportingStatus || "Pending"
+    );
+
+    setCost(
+      visa.cost || 0
+    );
+
+    setSelling(
+      visa.selling || 0
+    );
+
+    setNotes(
+      visa.notes || ""
+    );
+
+    /*
+      When editing an old visa, try to find the
+      matching passport record using passport number.
+    */
+    try {
+      const savedPassports =
+        localStorage.getItem(
+          "travelos_passports_v1"
+        );
+
+      if (!savedPassports) {
+        setSelectedPassportId("");
+        return;
+      }
+
+      const passports =
+        JSON.parse(savedPassports);
+
+      if (!Array.isArray(passports)) {
+        setSelectedPassportId("");
+        return;
+      }
+
+      const matchingPassport =
+        passports.find(
+          (item: PassportLookup) =>
+            item.passportNumber ===
+            visa.passport
+        );
+
+      if (matchingPassport) {
+        setSelectedPassportId(
+          String(matchingPassport.id)
+        );
+      } else {
+        setSelectedPassportId("");
+      }
+    } catch (error) {
+      console.error(
+        "Unable to restore passport selection:",
+        error
+      );
+
+      setSelectedPassportId("");
+    }
+  }, [visa]);
+
+  /* =====================================================
+     LOAD PASSPORT LIST
+  ===================================================== */
+
+  const getSavedPassports =
+    (): PassportLookup[] => {
+      try {
+        const savedPassports =
+          localStorage.getItem(
+            "travelos_passports_v1"
+          );
+
+        if (!savedPassports) {
+          return [];
+        }
+
+        const passports =
+          JSON.parse(savedPassports);
+
+        if (!Array.isArray(passports)) {
+          return [];
+        }
+
+        return passports;
+      } catch (error) {
+        console.error(
+          "Unable to load passports:",
+          error
+        );
+
+        return [];
+      }
+    };
+
+  /* =====================================================
+     CUSTOMER / PASSPORT SELECTION
+  ===================================================== */
+
+  const handlePassportSelection = (
+    selectedId: string
+  ) => {
+    setSelectedPassportId(
+      selectedId
+    );
+
+    /*
+      Clear fields when nothing is selected.
+    */
+    if (!selectedId) {
+      setApplicant("");
+      setPassport("");
+      setCountry("");
+
+      return;
+    }
+
+    const passports =
+      getSavedPassports();
+
+    const selectedPassport =
+      passports.find(
+        (item) =>
+          String(item.id) ===
+          selectedId
+      );
+
+    if (!selectedPassport) {
+      console.warn(
+        "Selected passport record was not found."
+      );
+
+      return;
+    }
+
+    /*
+      PASSPORT → VISA AUTO FILL
+    */
+
+    setApplicant(
+      selectedPassport.customerName ||
+        ""
+    );
+
+    setPassport(
+      selectedPassport.passportNumber ||
+        ""
+    );
+
+    setCountry(
+      selectedPassport.nationality ||
+        ""
+    );
+  };
+
+  /* =====================================================
+     SAVE VISA
+  ===================================================== */
+
+  const handleSave = () => {
+    if (
+      !applicant.trim() ||
+      !passport.trim() ||
+      !country.trim()
+    ) {
+      alert(
+        "Please select a customer/passport and make sure Applicant, Passport and Country are filled."
+      );
+
+      return;
+    }
+
+    onSave({
+     customerId:
+  selectedPassportId
+    ? (
+        getSavedPassports().find(
+          (item) =>
+            String(item.id) === selectedPassportId
+        )?.customerId || ""
+      )
+    : "",
+  
+      applicant:
+        applicant.trim(),
+
+      passport:
+        passport.trim(),
+
+      country:
+        country.trim(),
+
+      visaType,
+
+      status,
+
+      embassyAppointment,
+
+      passportCollection,
+
+      travelDate,
+
+      arrivalCard,
+
+      arrivalStatus,
+
+      reportingRequired,
+
+      reportingStatus,
+
+      officer,
+
+      notes,
+
+      cost,
+
+      selling,
+    });
 
     onClose();
   };
 
+  /* =====================================================
+     SAVED PASSPORTS FOR DROPDOWN
+  ===================================================== */
+
+  const savedPassports =
+    getSavedPassports();
+
+  /* =====================================================
+     RENDER
+  ===================================================== */
+
   return (
     <div className="form-overlay">
-      <div className="form-modal">
+
+      <div className="form-modal landscape">
+
+        {/* =================================================
+            HEADER
+        ================================================= */}
 
         <div className="form-header">
-          <h2>
-            {visa ? "✏ Edit Visa" : "🛂 New Visa"}
-          </h2>
+
+          <div className="form-title">
+
+            <h2>
+              {visa
+                ? "✏ Edit Visa"
+                : "🛂 New Visa"}
+            </h2>
+
+            <p>
+              TravelOS CRM Professional Visa Management
+            </p>
+
+          </div>
 
           <button
+            type="button"
             className="close-btn"
             onClick={onClose}
           >
             ×
           </button>
+
         </div>
+
+        {/* =================================================
+            BODY
+        ================================================= */}
 
         <div className="form-body">
 
-          <div>
-  <label>Applicant Name</label>
-  <div>
-  <label>Applicant Name</label>
+          {/* =================================================
+              APPLICANT INFORMATION
+          ================================================= */}
 
-  <input
-    type="text"
-    value={applicant}
-    onChange={(e) =>
-      setApplicant(e.target.value)
-    }
-  />
-</div>
-</div>
+          <h3 className="section-title">
+            Applicant Information
+          </h3>
 
-          <div>
-  <label>Passport Number</label>
-  <div>
-  <label>Passport Number</label>
+          {/* CUSTOMER / PASSPORT */}
 
-  <input
-    type="text"
-    value={passport}
-    onChange={(e) =>
-      setPassport(e.target.value)
-    }
-  />
-</div>
-</div>
+          <div className="form-group">
 
-          <div>
-  <label>Country</label>
+            <label>
+              Customer / Passport
+            </label>
 
-  <input
-    type="text"
-    value={country}
-    onChange={(e) =>
-      setCountry(e.target.value)
-    }
-  />
-</div>
-<div>
-<label>Embassy Appointment</label>
+            <select
+              value={selectedPassportId}
+              onChange={(event) =>
+                handlePassportSelection(
+                  event.target.value
+                )
+              }
+            >
 
-<input
-type="date"
-value={embassyAppointment}
-onChange={(e)=>setEmbassyAppointment(e.target.value)}
-/>
+              <option value="">
+                Select Customer / Passport
+              </option>
 
-</div>
+              {savedPassports.map(
+                (item) => (
 
-<input
-  type="date"
-  value={passportCollection}
-  onChange={(e) => setPassportCollection(e.target.value)}
-/>
+                  <option
+                    key={item.id}
+                    value={String(
+                      item.id
+                    )}
+                  >
 
-<input
-  type="date"
-  value={travelDate}
-  onChange={(e) => setTravelDate(e.target.value)}
-/>
+                    {item.customerName ||
+                      "Unknown Customer"}
 
-          <select
-            value={visaType}
-            onChange={(e) =>
-              setVisaType(e.target.value)
-            }
-          >
-            <option>Visit Visa</option>
-            <option>Tourist Visa</option>
-            <option>Business Visa</option>
-            <option>Employment Visa</option>
-            <option>Student Visa</option>
-            <option>Medical Visa</option>
-            <option>Transit Visa</option>
-            <option>Family Visit Visa</option>
-            <option>Residence Visa</option>
-            <option>Umrah Visa</option>
-            <option>Hajj Visa</option>
-          </select>
+                    {" — "}
 
-          <select
-            value={status}
-            onChange={(e) =>
-              setStatus(e.target.value)
-            }
-          >
-            <option>Pending</option>
-            <option>Processing</option>
-            <option>Approved</option>
-            <option>Rejected</option>
-            <option>Completed</option>
-          </select>
-<select
-  value={arrivalCard}
-  onChange={(e) => setArrivalCard(e.target.value)}
->
-  <option value="-">Arrival Card</option>
-  <option value="Yes">Yes</option>
-  <option value="No">No</option>
-</select>
+                    {item.passportNumber ||
+                      "No Passport"}
 
-<select
-  value={arrivalStatus}
-  onChange={(e) => setArrivalStatus(e.target.value)}
->
-  <option value="-">Arrival Status</option>
-  <option>Pending</option>
-  <option>Completed</option>
-</select>
+                  </option>
 
-<select
-  value={reportingRequired}
-  onChange={(e) => setReportingRequired(e.target.value)}
->
-  <option value="-">Reporting Required</option>
-  <option>Yes</option>
-  <option>No</option>
-</select>
+                )
+              )}
 
-<select
-  value={reportingStatus}
-  onChange={(e) => setReportingStatus(e.target.value)}
->
-  <option value="-">Reporting Status</option>
-  <option>Pending</option>
-  <option>Completed</option>
-</select>
-          <input
-            type="text"
-            placeholder="Officer Name"
-            value={officer}
-            onChange={(e) =>
-              setOfficer(e.target.value)
-            }
-          />
+            </select>
 
-<div>
-  <label>Embassy Appointment</label>
+          </div>
 
-  <input
-    type="date"
-    value={embassyAppointment}
-    onChange={(e) => setEmbassyAppointment(e.target.value)}
-  />
-</div>
+          {/* CUSTOMER NAME / APPLICANT */}
 
-<div>
-  <label>Passport Collection</label>
+          <div className="form-group">
 
-  <input
-    type="date"
-    value={passportCollection}
-    onChange={(e) => setPassportCollection(e.target.value)}
-  />
-</div>
+            <label>
+              Customer Name / Applicant
+            </label>
 
-<div>
-  <label>Travel Date</label>
+            <input
+              type="text"
+              value={applicant}
+              onChange={(event) =>
+                setApplicant(
+                  event.target.value
+                )
+              }
+              placeholder="Customer name"
+            />
 
-  <input
-    type="date"
-    value={travelDate}
-    onChange={(e) => setTravelDate(e.target.value)}
-  />
-</div>
-          <textarea
-  placeholder="Notes"
-  value={notes}
-  onChange={(e) => setNotes(e.target.value)}
-  rows={4}
-/>
-<input
-  type="number"
-  placeholder="Visa Cost"
-  value={cost}
-  onChange={(e) => setCost(Number(e.target.value))}
- />
+          </div>
 
-<input
-  type="number"
-  placeholder="Selling Price"
-  value={selling}
-  onChange={(e) => setSelling(Number(e.target.value))}
- />
+          {/* PASSPORT NUMBER */}
 
-<input
-  type="number"
-  placeholder="Profit"
-  value={selling - cost}
-  readOnly
-/>
+          <div className="form-group">
+
+            <label>
+              Passport Number
+            </label>
+
+            <input
+              type="text"
+              value={passport}
+              onChange={(event) =>
+                setPassport(
+                  event.target.value.toUpperCase()
+                )
+              }
+              placeholder="Passport number"
+            />
+
+          </div>
+
+          {/* COUNTRY */}
+
+          <div className="form-group">
+
+            <label>
+              Country / Nationality
+            </label>
+
+            <input
+              type="text"
+              value={country}
+              onChange={(event) =>
+                setCountry(
+                  event.target.value
+                )
+              }
+              placeholder="Country / Nationality"
+            />
+
+          </div>
+
+          {/* VISA TYPE */}
+
+          <div className="form-group">
+
+            <label>
+              Visa Type
+            </label>
+
+            <select
+              value={visaType}
+              onChange={(event) =>
+                setVisaType(
+                  event.target.value
+                )
+              }
+            >
+
+              <option value="Visit Visa">
+                Visit Visa
+              </option>
+
+              <option value="Tourist Visa">
+                Tourist Visa
+              </option>
+
+              <option value="Business Visa">
+                Business Visa
+              </option>
+
+              <option value="Employment Visa">
+                Employment Visa
+              </option>
+
+              <option value="Student Visa">
+                Student Visa
+              </option>
+
+              <option value="Medical Visa">
+                Medical Visa
+              </option>
+
+              <option value="Residence Visa">
+                Residence Visa
+              </option>
+
+            </select>
+
+          </div>
+
+          {/* =================================================
+              EMBASSY & TRAVEL
+          ================================================= */}
+
+          <h3 className="section-title">
+            Embassy & Travel
+          </h3>
+
+          <div className="form-group">
+
+            <label>
+              Embassy Appointment
+            </label>
+
+            <input
+              type="date"
+              value={
+                embassyAppointment
+              }
+              onChange={(event) =>
+                setEmbassyAppointment(
+                  event.target.value
+                )
+              }
+            />
+
+          </div>
+
+          <div className="form-group">
+
+            <label>
+              Passport Collection
+            </label>
+
+            <input
+              type="date"
+              value={
+                passportCollection
+              }
+              onChange={(event) =>
+                setPassportCollection(
+                  event.target.value
+                )
+              }
+            />
+
+          </div>
+
+          <div className="form-group">
+
+            <label>
+              Travel Date
+            </label>
+
+            <input
+              type="date"
+              value={travelDate}
+              onChange={(event) =>
+                setTravelDate(
+                  event.target.value
+                )
+              }
+            />
+
+          </div>
+
+          <div className="form-group">
+
+            <label>
+              Current Status
+            </label>
+
+            <select
+              value={status}
+              onChange={(event) =>
+                setStatus(
+                  event.target.value
+                )
+              }
+            >
+
+              <option value="Pending">
+                Pending
+              </option>
+
+              <option value="Processing">
+                Processing
+              </option>
+
+              <option value="Approved">
+                Approved
+              </option>
+
+              <option value="Rejected">
+                Rejected
+              </option>
+
+              <option value="Completed">
+                Completed
+              </option>
+
+            </select>
+
+          </div>
+
+          {/* =================================================
+              ARRIVAL & REPORTING
+          ================================================= */}
+
+          <h3 className="section-title">
+            Arrival & Reporting
+          </h3>
+
+          <div className="form-group">
+
+            <label>
+              Arrival Card
+            </label>
+
+            <select
+              value={arrivalCard}
+              onChange={(event) =>
+                setArrivalCard(
+                  event.target.value
+                )
+              }
+            >
+
+              <option value="Yes">
+                Yes
+              </option>
+
+              <option value="No">
+                No
+              </option>
+
+            </select>
+
+          </div>
+
+          <div className="form-group">
+
+            <label>
+              Arrival Status
+            </label>
+
+            <select
+              value={arrivalStatus}
+              onChange={(event) =>
+                setArrivalStatus(
+                  event.target.value
+                )
+              }
+            >
+
+              <option value="Pending">
+                Pending
+              </option>
+
+              <option value="Completed">
+                Completed
+              </option>
+
+            </select>
+
+          </div>
+
+          <div className="form-group">
+
+            <label>
+              Reporting Required
+            </label>
+
+            <select
+              value={reportingRequired}
+              onChange={(event) =>
+                setReportingRequired(
+                  event.target.value
+                )
+              }
+            >
+
+              <option value="Yes">
+                Yes
+              </option>
+
+              <option value="No">
+                No
+              </option>
+
+            </select>
+
+          </div>
+
+          <div className="form-group">
+
+            <label>
+              Reporting Status
+            </label>
+
+            <select
+              value={reportingStatus}
+              onChange={(event) =>
+                setReportingStatus(
+                  event.target.value
+                )
+              }
+            >
+
+              <option value="Pending">
+                Pending
+              </option>
+
+              <option value="Completed">
+                Completed
+              </option>
+
+            </select>
+
+          </div>
+
+          <div className="form-group">
+
+            <label>
+              Officer Name
+            </label>
+
+            <input
+              type="text"
+              value={officer}
+              onChange={(event) =>
+                setOfficer(
+                  event.target.value
+                )
+              }
+            />
+
+          </div>
+
+          {/* =================================================
+              ADDITIONAL INFORMATION
+          ================================================= */}
+
+          <h3 className="section-title">
+            Additional Information
+          </h3>
+
+          <div className="form-group full-width">
+
+            <label>
+              Notes
+            </label>
+
+            <textarea
+              rows={4}
+              value={notes}
+              onChange={(event) =>
+                setNotes(
+                  event.target.value
+                )
+              }
+            />
+
+          </div>
+
+          {/* =================================================
+              FINANCIAL INFORMATION
+          ================================================= */}
+
+          <h3 className="section-title">
+            Financial Information
+          </h3>
+
+          <div className="form-group">
+
+            <label>
+              Visa Cost (PKR)
+            </label>
+
+            <input
+              type="number"
+              value={cost}
+              onChange={(event) =>
+                setCost(
+                  Number(
+                    event.target.value
+                  )
+                )
+              }
+            />
+
+          </div>
+
+          <div className="form-group">
+
+            <label>
+              Selling Price (PKR)
+            </label>
+
+            <input
+              type="number"
+              value={selling}
+              onChange={(event) =>
+                setSelling(
+                  Number(
+                    event.target.value
+                  )
+                )
+              }
+            />
+
+          </div>
+
+          {/* =================================================
+              PROFIT
+          ================================================= */}
+
+          <div className="profit-box">
+
+            <strong>
+
+              Profit :
+
+              <span>
+                {" "}
+                PKR{" "}
+                {(
+                  selling - cost
+                ).toLocaleString()}
+              </span>
+
+            </strong>
+
+          </div>
+
         </div>
-<input
-  type="number"
-  placeholder="Visa Cost"
-  value={cost}
-  onChange={(e) => setCost(Number(e.target.value))}
- />
 
-<input
-  type="number"
-  placeholder="Selling Price"
-  value={selling}
-  onChange={(e) => setSelling(Number(e.target.value))}
- />
+        {/* =================================================
+            FOOTER
+        ================================================= */}
 
-<div className="profit-box">
-  <strong>
-    Profit :
-    <span>
-      {" "}
-      PKR {(selling - cost).toLocaleString()}
-    </span>
-  </strong>
-</div>
         <div className="form-footer">
 
           <button
+            type="button"
             className="cancel-btn"
             onClick={onClose}
           >
@@ -350,15 +987,19 @@ onChange={(e)=>setEmbassyAppointment(e.target.value)}
           </button>
 
           <button
+            type="button"
             className="save-btn"
             onClick={handleSave}
           >
-            {visa ? "Update Visa" : "Save Visa"}
+            {visa
+              ? "Update Visa"
+              : "Save Visa"}
           </button>
 
         </div>
 
       </div>
+
     </div>
   );
 }

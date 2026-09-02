@@ -18,11 +18,12 @@
 ========================== */
 
 .form-modal{
-    width:700px;
-    max-width:95%;
+    width:1300px;
+    max-width:96%;
+    max-height:92vh;
+    overflow-y:auto;
     background:#fff;
     border-radius:18px;
-    overflow:hidden;
     box-shadow:0 25px 60px rgba(0,0,0,.20);
     animation:popup .25s ease;
 }
@@ -41,8 +42,8 @@
 
 .form-header h2{
     margin:0;
-    color:#0f172a;
     font-size:24px;
+    color:#0f172a;
 }
 
 .close-btn{
@@ -53,7 +54,6 @@
     background:#f1f5f9;
     cursor:pointer;
     font-size:20px;
-    font-weight:bold;
 }
 
 .close-btn:hover{
@@ -65,80 +65,129 @@
 ========================== */
 
 .form-body{
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-}
-.form-body textarea {
-  grid-column: 1 / span 2;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+    padding:28px;
+
 }
 
-.form-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 20px;
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
 }
 
-.form-modal {
-  width: 1100px;
-  max-width: 95vw;
-  max-height: 90vh;
-  overflow-y: auto;
+.form-group.full-width{
+
+    grid-column:1 / 4;
+
 }
 
-.form-body label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #555;
-  margin-bottom: 5px;
-  display: block;
+.section-title{
+
+    grid-column:1 / 4;
+
+    text-align:center;
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:#0f172a;
+
+    padding-bottom:10px;
+
+    margin-top:8px;
+
+    border-bottom:2px solid #e5e7eb;
+
+}
+
+.form-body label{
+
+    margin-bottom:6px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    color:#475569;
+
 }
 
 .form-body input,
 .form-body select,
-.form-body textarea {
-  width: 100%;
-  box-sizing: border-box;
-}
-.profit-box {
-  grid-column: 1 / 3;
-  background: #f4f7fb;
-  border: 1px solid #dbe5f1;
-  border-radius: 8px;
-  padding: 12px;
-  font-size: 16px;
-}
+.form-body textarea{
 
-.profit-box span {
-  color: #0b8f4d;
-  font-weight: 700;
-}
-
-.form-body textarea {
-  grid-column: 1 / 3;
-}
-
-.form-body button {
-  grid-column: 1 / 3;
-}
-.form-body input,
-.form-body select{
     width:100%;
-    padding:13px 14px;
+
+    padding:12px 14px;
+
     border:1px solid #dbe4ef;
+
     border-radius:10px;
+
     font-size:14px;
+
     background:#fff;
-    transition:.25s;
+
     box-sizing:border-box;
+
+    transition:.25s;
+
+}
+
+.form-body textarea{
+
+    resize:vertical;
+
+    min-height:120px;
+
 }
 
 .form-body input:focus,
-.form-body select:focus{
+.form-body select:focus,
+.form-body textarea:focus{
+
     outline:none;
+
     border-color:#2563eb;
+
     box-shadow:0 0 0 4px rgba(37,99,235,.10);
+
+}
+
+.profit-box{
+
+    grid-column:1 / 4;
+
+    background:#f8fafc;
+
+    border:1px solid #dbe4ef;
+
+    border-radius:12px;
+
+    padding:18px;
+
+    text-align:center;
+
+    font-size:18px;
+
+}
+
+.profit-box span{
+
+    color:#16a34a;
+
+    font-weight:700;
+
 }
 
 /* ==========================
@@ -146,38 +195,63 @@
 ========================== */
 
 .form-footer{
+
     display:flex;
+
     justify-content:flex-end;
+
     gap:12px;
+
     padding:20px 28px;
+
     border-top:1px solid #edf2f7;
+
 }
 
 .cancel-btn{
+
     border:none;
+
     background:#e5e7eb;
+
     padding:12px 22px;
+
     border-radius:10px;
+
     cursor:pointer;
+
     font-weight:600;
+
 }
 
 .cancel-btn:hover{
+
     background:#d1d5db;
+
 }
 
 .save-btn{
+
     border:none;
+
     background:#2563eb;
-    color:white;
+
+    color:#fff;
+
     padding:12px 24px;
+
     border-radius:10px;
+
     cursor:pointer;
+
     font-weight:600;
+
 }
 
 .save-btn:hover{
+
     background:#1d4ed8;
+
 }
 
 /* ==========================
@@ -208,13 +282,7 @@ opacity:1;
    MOBILE
 ========================== */
 
-@media(max-width:700px){
-
-.form-body{
-
-grid-template-columns:1fr;
-
-}
+@media(max-width:900px){
 
 .form-modal{
 
@@ -222,4 +290,119 @@ width:95%;
 
 }
 
+.form-body{
+
+grid-template-columns:1fr;
+
+}
+
+.section-title{
+
+grid-column:1;
+
+}
+
+.form-group.full-width{
+
+grid-column:1;
+
+}
+
+.profit-box{
+
+grid-column:1;
+
+}
+
+}
+
+/* =========================================================
+   VISA FORM - LABEL ALIGNMENT & SPACING FIX
+   ========================================================= */
+
+.form-modal.landscape .form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+/* Proper label positioning */
+.form-modal.landscape .form-group label {
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+
+  margin: 0 0 6px 0;
+  padding: 0;
+
+  line-height: 18px;
+  font-size: 13px;
+  font-weight: 600;
+
+  text-align: left;
+  vertical-align: middle;
+
+  box-sizing: border-box;
+}
+
+/* Inputs and selects stay separated from labels */
+.form-modal.landscape .form-group input,
+.form-modal.landscape .form-group select,
+.form-modal.landscape .form-group textarea {
+  margin-top: 0;
+  box-sizing: border-box;
+}
+
+/* Better spacing between form fields */
+.form-modal.landscape .form-group {
+  margin-bottom: 14px;
+}
+
+/* Section headings */
+.form-modal.landscape .section-title {
+  display: flex;
+  align-items: center;
+
+  min-height: 42px;
+  box-sizing: border-box;
+
+  padding: 0 14px;
+  margin-top: 18px;
+  margin-bottom: 18px;
+
+  line-height: 1.2;
+}
+
+/* First section should not have unnecessary top space */
+.form-modal.landscape .form-body > .section-title:first-child {
+  margin-top: 0;
+}
+
+/* Textarea label spacing */
+.form-modal.landscape .form-group.full-width label {
+  margin-bottom: 7px;
+}
+
+/* Financial profit box alignment */
+.form-modal.landscape .profit-box {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  box-sizing: border-box;
+}
+
+/* Keep label text vertically centered */
+.form-modal.landscape .form-group label {
+  justify-content: flex-start;
+}
+
+/* Date inputs */
+.form-modal.landscape input[type="date"] {
+  line-height: normal;
+}
+
+/* Number inputs */
+.form-modal.landscape input[type="number"] {
+  line-height: normal;
 }
